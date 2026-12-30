@@ -99,7 +99,7 @@ a:hover { text-decoration: underline; }
   transition: background 0.2s ease, transform 0.1s ease;
   text-decoration: none !important;
 }
-/*
+
 .btn-sm { padding: 0.45rem 0.9rem; font-size: 0.85rem; }
 .btn-primary { background: var(--primary); color: #fff !important; }
 .btn-primary:hover { background: var(--primary-hover); }
@@ -107,7 +107,7 @@ a:hover { text-decoration: underline; }
 .btn-dark:hover { background: var(--navy-light); }
 .btn-outline { background: transparent; color: #fff !important; border: 1px solid rgba(255,255,255,0.65); }
 .btn-outline:hover { background: rgba(255,255,255,0.12); }
-*/
+/*
 .btn-primary { background: var(--accent); color: #fff; }
 .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
 .btn-outline { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.45); }
@@ -115,7 +115,7 @@ a:hover { text-decoration: underline; }
 .btn-dark { background: var(--navy); color: #fff; }
 .btn-dark:hover { background: var(--navy-2); }
 .btn-sm { padding: 0.5rem 0.95rem; font-size: 0.85rem; }
-
+*/
 /* Hero & Banner */
 .hero, .page-banner {
   background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
