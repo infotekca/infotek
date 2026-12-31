@@ -121,67 +121,53 @@
 </footer>
 <script src="js/main.js"></script>
 <script>
-  // Ensures Submit Inquiry works even if js/main.js is missing or cached
   document.addEventListener("DOMContentLoaded", function () {
     const form = document.getElementById("inquiry-form");
     const status = document.getElementById("form-status");
-    if (!form || form.dataset.handlerAttached === "true") return;
-    form.dataset.handlerAttached = "true";
+    if (!form) return;
 
-    form.addEventListener("submit", async function (e) {
+    // Clone to remove any conflicting listener from cached js/main.js
+    const cleanForm = form.cloneNode(true);
+    form.parentNode.replaceChild(cleanForm, form);
+
+    cleanForm.addEventListener("submit", async function (e) {
       e.preventDefault();
-      const endpoint = form.getAttribute("data-endpoint") || "https://formsubmit.co/ajax/infotektechnologysolution@gmail.com";
-      const submitBtn = form.querySelector('button[type="submit"]');
+      const endpoint = cleanForm.getAttribute("data-endpoint");
+      const submitBtn = cleanForm.querySelector('button[type="submit"]');
+      const statusEl = document.getElementById("form-status");
       const originalText = submitBtn ? submitBtn.textContent : "Submit Inquiry";
-
-      const name = (document.getElementById("name") || {}).value || "";
-      const email = (document.getElementById("email") || {}).value || "";
-      const company = (document.getElementById("company") || {}).value || "";
-      const service = (document.getElementById("service") || {}).value || "";
-      const details = (document.getElementById("details") || {}).value || "";
 
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = "Sending...";
       }
-      if (status) {
-        status.style.color = "#0369a1";
-        status.textContent = "Sending your proposal request...";
+      if (statusEl) {
+        statusEl.style.color = "#0369a1";
+        statusEl.textContent = "Sending your proposal request...";
       }
 
       try {
+        const formData = new FormData(cleanForm);
         const response = await fetch(endpoint, {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-          },
-          body: JSON.stringify({
-            name: name,
-            email: email,
-            company: company,
-            service: service,
-            details: details,
-            _subject: "Proposal Request - " + service + (company ? " (" + company + ")" : ""),
-            _template: "table",
-            _captcha: "false"
-          })
+          headers: { "Accept": "application/json" },
+          body: formData
         });
 
         const result = await response.json();
         if (response.ok && (result.success === "true" || result.success === true)) {
-          if (status) {
-            status.style.color = "#0369a1";
-            status.textContent = "Thank you! Your proposal request has been sent directly to infotektechnologysolution@gmail.com.";
+          if (statusEl) {
+            statusEl.style.color = "#0369a1";
+            statusEl.textContent = "Thank you! Your proposal request has been sent to infotektechnologysolution@gmail.com.";
           }
-          form.reset();
+          cleanForm.reset();
         } else {
-          throw new Error(result.message || "Submission failed");
+          throw new Error(result.message || "Submission failed. Please confirm FormSubmit activation.");
         }
       } catch (err) {
-        if (status) {
-          status.style.color = "#b91c1c";
-          status.textContent = "Sorry, there was an error sending your request. Please try again or email infotektechnologysolution@gmail.com directly.";
+        if (statusEl) {
+          statusEl.style.color = "#b91c1c";
+          statusEl.textContent = "Error: " + err.message + " — Please try again or email infotektechnologysolution@gmail.com directly.";
         }
       } finally {
         if (submitBtn) {
